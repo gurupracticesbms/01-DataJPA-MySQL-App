@@ -91,12 +91,15 @@ public class UserService {
     }
 
     public void testCustomQueries() {
-        List<String> emails = userMasterRepo.getIndiansEmails("India");
+        /*List<String> emails = userMasterRepo.getIndiansEmails("India");
         emails.forEach(System.out::println);
         List<UserMasterEntity> allUsers = userMasterRepo.getAllUsers();
         allUsers.forEach(System.out::println);
 
         List<UserMasterEntity> allUsersSQL = userMasterRepo.getAllUsersSQL();
-        allUsersSQL.forEach(System.out::println);
+        allUsersSQL.forEach(System.out::println);*/
+
+        //userMasterRepo.updateAgeById(32,201);
+        userMasterRepo.deleteUserById(201);
     }
 }

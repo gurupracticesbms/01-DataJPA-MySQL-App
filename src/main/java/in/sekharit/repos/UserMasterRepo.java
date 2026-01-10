@@ -1,6 +1,8 @@
 package in.sekharit.repos;
 
 import in.sekharit.entities.UserMasterEntity;
+import jakarta.transaction.Transactional;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;
 
@@ -25,4 +27,14 @@ public interface UserMasterRepo extends CrudRepository<UserMasterEntity, Integer
 
     @Query(value =  "select * from user_master", nativeQuery = true)
     List<UserMasterEntity> getAllUsersSQL();
+
+    @Query("update UserMasterEntity set age = :age where id = :userId")
+    @Transactional
+    @Modifying
+    public void updateAgeById(int age, int userId);
+
+    @Query("delete from UserMasterEntity where id = :uid")
+    @Transactional
+    @Modifying
+    public void deleteUserById(int uid);
 }
